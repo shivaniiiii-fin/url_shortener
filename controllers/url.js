@@ -11,8 +11,11 @@ async function handleGenerateNewShortUrl(req, res) {
         redirectURL:body.url,
         visitHistory:[],
     });
-
-    return res.json({id:shortID});
+    const allurls=await URL.find({});
+    return res.render("home",{
+        id:shortID,
+        urls:allurls,
+    });
 }
 
 async function handleGetAnalytics(req,res){
